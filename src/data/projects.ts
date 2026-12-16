@@ -30,4 +30,15 @@ export const projects: Project[] = [
     },
     stack: ["Unity", "C#"],
   },
+  {
+    slug: "ctf-toolkit",
+    title: "CTF Toolkit",
+    status: "done",
+    summary: {
+      en: "Scripts I use for forensics challenges.",
+      ja: "フォレンジック問題で使っている自作スクリプト集。",
+    },
+    stack: ["Python", "Bash"],
+    repo: "https://github.com/str4yKat/ctf-toolkit",
+  },
 ];
