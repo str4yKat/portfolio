@@ -1,0 +1,50 @@
+---
+import { languages, path, t, type Lang, type Route } from "../i18n/ui";
+
+interface Props { lang: Lang; route: Route; }
+const { lang, route } = Astro.props;
+const tr = t(lang);
+const nav: { route: Route; label: string }[] = [
+  { route: "", label: tr("nav.home") },
+  { route: "cyber", label: tr("nav.cyber") },
+  { route: "film", label: tr("nav.film") },
+];
+---
+<header class="header">
+  <div class="container inner">
+    <a class="logo" href={path("", lang)}>MANA</a>
+    <nav>
+      {nav.map((n) => (
+        <a href={path(n.route, lang)} aria-current={n.route === route ? "page" : undefined}>{n.label}</a>
+      ))}
+    </nav>
+    <div class="lang">
+      {(Object.keys(languages) as Lang[]).map((l) => (
+        <a href={path(route, l)} hreflang={l} aria-current={l === lang ? "true" : undefined}>{languages[l]}</a>
+      ))}
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11, 11, 12, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .inner { display: flex; align-items: center; gap: 32px; height: 64px; }
+  .logo {
+    font-family: var(--font-display); font-size: 1.4rem;
+    text-decoration: none; letter-spacing: 0.08em;
+  }
+  nav { display: flex; gap: 24px; margin-right: auto; }
+  nav a, .lang a {
+    font-family: var(--font-mono); font-size: 0.82rem;
+    text-decoration: none; color: var(--muted); transition: color 0.2s;
+  }
+  nav a:hover, .lang a:hover, [aria-current] { color: var(--text) !important; }
+  nav a[aria-current="page"] { color: var(--accent) !important; }
+  .lang { display: flex; gap: 10px; }
+  .lang a + a::before { content: "/"; margin-right: 10px; color: var(--line); }
+</style>

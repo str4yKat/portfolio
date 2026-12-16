@@ -1,0 +1,19 @@
+---
+import { t, type Lang } from "../i18n/ui";
+interface Props { lang: Lang; }
+const tr = t(Astro.props.lang);
+---
+<footer class="footer">
+  <div class="container inner">
+    <span>© {new Date().getFullYear()} Manae Kobatake</span>
+    <span>{tr("footer.built")}</span>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: 1px solid var(--line); padding: 32px 0; }
+  .inner {
+    display: flex; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted);
+  }
+</style>

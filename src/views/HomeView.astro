@@ -1,0 +1,116 @@
+---
+import Base from "../layouts/Base.astro";
+import { path, pick, t, type Lang } from "../i18n/ui";
+import { profile, timeline, skills, links } from "../data/profile";
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const tr = t(lang);
+---
+<Base title="" lang={lang} route="">
+  <section class="letterbox">
+    <div class="container">
+      <p class="eyebrow">{tr("home.role")}</p>
+      <h1 class="display hero-name">{profile.name}</h1>
+      <p class="tagline">{tr("home.tagline")}</p>
+      <div class="cta">
+        <a class="card term" href={path("cyber", lang)}>
+          <span class="prompt">$ cd ./cyber</span>
+          <span>{tr("home.toCyber")} →</span>
+        </a>
+        <a class="card film" href={path("film", lang)}>
+          <span class="reel">● REC</span>
+          <span>{tr("home.toFilm")} →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container two-col">
+      <h2 class="display h2">{tr("home.about")}</h2>
+      <p class="lead">{pick(profile.about, lang)}</p>
+    </div>
+  </section>
+
+  <section class="section" id="timeline">
+    <div class="container two-col">
+      <h2 class="display h2">{tr("home.timeline")}</h2>
+      <ol class="timeline">
+        {timeline.map((item) => (
+          <li>
+            <span class="year">{item.year}</span>
+            <div>
+              <h3>{pick(item.title, lang)}</h3>
+              <p class="muted">{pick(item.detail, lang)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="container two-col">
+      <h2 class="display h2">{tr("home.skills")}</h2>
+      <div class="skills">
+        {skills.map((s) => (
+          <div>
+            <p class="eyebrow">{pick(s.group, lang)}</p>
+            <div class="tags">{s.items.map((i) => <span class="tag">{i}</span>)}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container two-col">
+      <h2 class="display h2">{tr("home.contact")}</h2>
+      <ul class="links">
+        {links.map((l) => <li><a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero-name { font-size: clamp(3rem, 9vw, 6.5rem); }
+  .tagline { font-size: 1.15rem; color: var(--muted); max-width: 32em; margin: 20px 0 48px; }
+  .cta { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: 640px; }
+  .card {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 20px 22px; border: 1px solid var(--line); border-radius: 6px;
+    background: var(--bg-raised); text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { transform: translateY(-2px); }
+  .card.term:hover { border-color: var(--term); }
+  .card.film:hover { border-color: var(--accent); }
+  .prompt, .reel { font-family: var(--font-mono); font-size: 0.8rem; }
+  .prompt { color: var(--term); }
+  .reel { color: #e5534b; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 2.2fr; gap: 48px; }
+  @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; gap: 24px; } }
+  .h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+  .lead { font-size: 1.1rem; margin: 0; }
+
+  .timeline { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+  .timeline li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 0 0 32px 24px; position: relative; }
+  .timeline li::before {
+    content: ""; position: absolute; left: -5px; top: 8px;
+    width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
+  }
+  .year { font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); padding-top: 3px; }
+  .timeline h3 { margin: 0; font-weight: 500; font-size: 1.05rem; }
+  .timeline p { margin: 4px 0 0; }
+  @media (max-width: 720px) { .timeline li { grid-template-columns: 1fr; gap: 4px; } }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 24px; }
+  .links a { font-family: var(--font-mono); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .links a:hover { border-color: var(--accent); }
+</style>

@@ -1,0 +1,32 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { path, type Lang, type Route } from "../i18n/ui";
+
+interface Props { title: string; description?: string; lang: Lang; route: Route; }
+const { title, description = "Manae Kobatake — Film × Computer Science", lang, route } = Astro.props;
+const fullTitle = title ? `${title} — MANA` : "MANA — Manae Kobatake";
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="alternate" hreflang="en" href={new URL(path(route, "en"), Astro.site)} />
+    <link rel="alternate" hreflang="ja" href={new URL(path(route, "ja"), Astro.site)} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@500&display=swap"
+    />
+  </head>
+  <body>
+    <Header lang={lang} route={route} />
+    <main><slot /></main>
+    <Footer lang={lang} />
+  </body>
+</html>
